@@ -1,6 +1,6 @@
 # Visual Diagnostics
 
-For when the animation runs but looks wrong. Work through this list from top to bottom. Stop at the first match and fix it before moving to the next.
+For when the animation runs but looks wrong. Checks marked **[Crew]** are adapted from the Film Crew prompt cards (see `../../../SOURCES.md`). Work through this list from top to bottom. Stop at the first match and fix it before moving to the next.
 
 ---
 
@@ -45,6 +45,26 @@ Fix: in AE, use the inertial bounce expression from `aftereffects-motion/referen
 **10. Is opacity the only entrance mechanic?**
 A pure fade-in communicates nothing about where the element came from. It is the absence of a motion decision.
 Fix: pair opacity with a position or scale move. The fade is the transition vehicle; the position or scale provides the direction and weight.
+
+**11. Where does attention drift?** [Crew]
+Play the film once muted at phone size (or read a strip of one frame every half second at 360 px wide). Name the first frame where nothing new happens for more than about 1.5 s on a reel, 3 s on a brand film.
+Fix: revise that beat before any polish. Trim it, move the reveal earlier, or give the eye a new target.
+
+**12. Does every shot hand over to the next?** [Crew]
+Compare the last frame of every shot with the first frame of the next. Flag any jump in eyeline, light or direction.
+Fix: match the direction of travel across the cut, or carry one shape across it (a hole becomes the sun). On a match cut, overlay both sides at half opacity; at 1080 px wide a centre shift over 5 px shows.
+
+**13. Do the pictures tell it without the words?** [Crew]
+Remove the title for one viewing. Can the pictures still communicate the journey?
+Fix: the beat that needs the title to make sense needs a clearer image, not more text.
+
+**14. Is type clipped, rewrapped or substituted?** [Crew]
+Check every descender (g, j, p, q, y) and the final punctuation on every frame of a reveal. Recheck line breaks after every aspect-ratio resize. Confirm the font actually loaded by comparing letter shapes and measured width with the approved still. Compare the text character by character with the approved copy.
+Fix: animate the matte, not the text; move the line or the mask; never change approved wording without asking.
+
+**15. Do the timed ranges add up?** [Crew]
+Shot ranges must be continuous (each starts where the last ended) and sum to the exact runtime.
+Fix: correct the table before rendering; a gap renders as black or a held frame.
 
 ---
 

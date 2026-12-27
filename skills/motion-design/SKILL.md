@@ -40,12 +40,19 @@ Both are decisions. Neither has a correct default. Linear easing and uniform tim
 
 Lazy-load. Don't load all references up front.
 
+## Before the first keyframe [Crew]
+
+- Write a one-sentence promise and the last image that proves it. Board the last frame first.
+- Pick one visual restriction (only the sun is warm, only one shape moves) and keep to it.
+- Start with a question the image can answer. Replace adjectives with choices a crew can execute: scale, light, timing.
+
 ## The critique loop
 
 When reviewing motion:
 1. Identify what each element is doing and why.
 2. Name what reads as a default. Be direct.
 3. Propose a specific alternative with values, not vague direction.
+4. Play it once muted at phone size. Name the first frame where attention drifts and fix that beat before any polish [Crew].
 
 "The easing feels off" is not useful. "The entrance is ease-in-out when it should be ease-out, it's fighting the eye as it enters the frame" is useful.
 

@@ -47,15 +47,34 @@ node.inputs["Roughness"].keyframe_insert("default_value", frame=1)
 
 ---
 
+## F-curves on Blender 5 and older versions
+
+Blender 4.4 moved animation into slotted actions, and Blender 5 removed `action.fcurves`. Code that loops over `action.fcurves` fails with `AttributeError` on Blender 5. Every snippet in this kit goes through this helper, which works on both:
+
+```python
+def action_fcurves(obj):
+    """F-curves of an object's action, on Blender 5 (slotted actions) and on 4.3 or earlier."""
+    ad = obj.animation_data
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, "fcurves"):                      # Blender 4.3 and earlier
+        return act.fcurves
+    from bpy_extras import anim_utils                # Blender 4.4 and later
+    bag = anim_utils.action_get_channelbag_for_slot(act, ad.action_slot)
+    return bag.fcurves if bag else []
+```
+
+Tested on Blender 5.3.1: reading, editing and removing curves through it.
+
+---
+
 ## Setting interpolation type
 
 After inserting keyframes, set the interpolation on each F-curve.
 
 ```python
-# get the action (created when you first keyframe)
-action = obj.animation_data.action
-
-for fcurve in action.fcurves:
+for fcurve in action_fcurves(obj):
     if fcurve.data_path == "location":
         for kp in fcurve.keyframe_points:
             kp.interpolation = 'BEZIER'   # or 'LINEAR', 'CONSTANT', 'EASE', etc.
@@ -83,7 +102,7 @@ For most motion graphics: use `'BEZIER'` and control handles manually, or use `'
 For precise velocity curves, set handle positions explicitly.
 
 ```python
-for fcurve in action.fcurves:
+for fcurve in action_fcurves(obj):
     if fcurve.data_path == "location" and fcurve.array_index == 2:  # Z only
         kps = fcurve.keyframe_points
         kps.update()
@@ -123,8 +142,7 @@ for i, obj in enumerate(objects):
     obj.keyframe_insert("location", frame=end)
 
     # ease-out on arrival
-    action = obj.animation_data.action
-    for fc in action.fcurves:
+    for fc in action_fcurves(obj):
         if fc.data_path == "location" and fc.array_index == 2:
             for kp in fc.keyframe_points:
                 kp.interpolation = 'EASE'
@@ -136,12 +154,10 @@ for i, obj in enumerate(objects):
 ## Accessing and editing F-curves directly
 
 ```python
-action = obj.animation_data.action
-if action:
-    for fc in action.fcurves:
-        print(f"data_path: {fc.data_path}, index: {fc.array_index}, keys: {len(fc.keyframe_points)}")
-        for kp in fc.keyframe_points:
-            print(f"  frame {kp.co[0]}: value {kp.co[1]}, interp {kp.interpolation}")
+for fc in action_fcurves(obj):
+    print(f"data_path: {fc.data_path}, index: {fc.array_index}, keys: {len(fc.keyframe_points)}")
+    for kp in fc.keyframe_points:
+        print(f"  frame {kp.co[0]}: value {kp.co[1]}, interp {kp.interpolation}")
 ```
 
 To delete all keyframes on an object:
@@ -151,10 +167,9 @@ obj.animation_data_clear()
 
 To delete keyframes on a specific property:
 ```python
-action = obj.animation_data.action
-if action:
-    for fc in [f for f in action.fcurves if f.data_path == "location"]:
-        action.fcurves.remove(fc)
+fcurves = action_fcurves(obj)
+for fc in [f for f in fcurves if f.data_path == "location"]:
+    fcurves.remove(fc)
 ```
 
 ---
@@ -181,9 +196,8 @@ def animate_object(obj_name):
     obj.location = (0, 0, 0)
     obj.keyframe_insert("location", frame=24)
 
-    # set easing
-    action = obj.animation_data.action
-    for fc in action.fcurves:
+    # set easing (action_fcurves from the top of this file)
+    for fc in action_fcurves(obj):
         if fc.data_path == "location":
             for kp in fc.keyframe_points:
                 kp.interpolation = 'EASE'

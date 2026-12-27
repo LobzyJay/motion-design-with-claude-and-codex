@@ -10,11 +10,12 @@ Think of it as handing Claude the years of taste and tool knowledge you'd otherw
 
 ## What it is
 
-Four skills that turn Claude into a collaborator who already gets it. Here's the crew:
+Five skills that turn Claude into a collaborator who already gets it. Here's the crew:
 
 - **`motion-design`**: foundation. 12 principles, easing taxonomy, timing and spacing, composition for motion, defaults to steer away from. Tool-agnostic. Loads when motion is the subject.
 - **`aftereffects-motion`**: AE specialist. Two-mode workflow (live MCP vs JSX scripts), ExtendScript patterns, expressions, effects catalog. Loads when AE is named or implied.
-- **`blender-motion`**: Blender specialist. bpy keyframing, materials, lighting, cameras, F-curve modifiers, drivers, geometry nodes, render setup. Loads when Blender is named or implied.
+- **`blender-motion`**: Blender specialist. bpy keyframing, materials, lighting, cameras, F-curve modifiers, drivers, geometry nodes, render setup. Now also whole scenes built from one script and rendered from the command line, a cinematographer's shot brief for architecture (where the viewer stands, lens, light, the giveaways that make a building look like CG), and where to get 3D the scene doesn't have. Its keyframe and EEVEE code runs on Blender 5. Loads when Blender is named or implied.
+- **`web-3d-motion`**: three.js films. A Blender model handed over as clay glTF, the look built in code, every frame captured from the browser with real motion blur, and the same scene ready for a website. Splats with Spark when a real place matters.
 - **`motion-design-critique`**: QA and diagnostics. Loads when something looks wrong, a script throws an error, or a render isn't what it should be.
 
 Two MCP servers wire Claude directly into your tools:
@@ -78,6 +79,10 @@ claude mcp add BlenderMCP sse http://localhost:9876/sse
 ```
 
 Verify: `claude mcp list` should show `BlenderMCP`.
+
+Scripted builds and long renders don't need the MCP at all: Claude writes a build script and Blender runs it with no window (`blender -b --python build_shot.py`). That only needs the `blender` command to work in your terminal. On a Mac, that's `/Applications/Blender.app/Contents/MacOS/Blender`, so add an alias if `blender` isn't found.
+
+**three.js films (optional):** Node.js 22+ and, inside the film's project folder, `npm i three puppeteer-core`. Claude uses your installed Chrome to capture frames, so there's nothing else to set up.
 
 ### Step 4: Install the skills
 
