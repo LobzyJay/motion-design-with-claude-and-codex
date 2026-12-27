@@ -28,10 +28,15 @@ import bpy
 
 scene = bpy.context.scene
 
+def set_eevee(scene):
+    """EEVEE's engine id changed twice; this works on every version."""
+    try:
+        scene.render.engine = 'BLENDER_EEVEE_NEXT'   # Blender 4.2 to 4.5
+    except TypeError:
+        scene.render.engine = 'BLENDER_EEVEE'        # Blender 5, and before 4.2
+
 # for preview
-scene.render.engine = 'BLENDER_EEVEE_NEXT'   # Blender 4.2+
-# or
-scene.render.engine = 'BLENDER_EEVEE'        # Blender < 4.2
+set_eevee(scene)
 
 # for final
 scene.render.engine = 'CYCLES'
@@ -140,7 +145,7 @@ def eevee_preview(output_path="/tmp/eevee_preview.png", res_x=1280, res_y=720):
     prev_path = scene.render.filepath
     prev_format = scene.render.image_settings.file_format
 
-    scene.render.engine = 'BLENDER_EEVEE_NEXT'
+    set_eevee(scene)                 # defined above; 'BLENDER_EEVEE_NEXT' fails on Blender 5
     scene.render.resolution_x = res_x
     scene.render.resolution_y = res_y
     scene.render.filepath = output_path

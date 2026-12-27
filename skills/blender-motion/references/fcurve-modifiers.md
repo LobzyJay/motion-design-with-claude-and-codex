@@ -23,12 +23,15 @@ Modifiers are non-destructive and stack. Order matters: modifiers apply from top
 import bpy
 
 def get_or_create_fcurve(obj, data_path, index=0):
-    action = obj.animation_data_create().action or bpy.data.actions.new(f"{obj.name}Action")
-    obj.animation_data.action = action
-    fc = action.fcurves.find(data_path, index=index)
-    if not fc:
-        fc = action.fcurves.new(data_path, index=index)
-    return fc
+    """Works on Blender 5 (slotted actions) and on 4.3 or earlier."""
+    ad = obj.animation_data_create()
+    if not ad.action:
+        ad.action = bpy.data.actions.new(f"{obj.name}Action")
+    act = ad.action
+    if hasattr(act, "fcurve_ensure_for_datablock"):  # Blender 4.4 and later
+        return act.fcurve_ensure_for_datablock(obj, data_path, index=index)
+    fc = act.fcurves.find(data_path, index=index)
+    return fc or act.fcurves.new(data_path, index=index)
 
 def add_modifier(fc, mod_type):
     return fc.modifiers.new(type=mod_type)
@@ -132,7 +135,8 @@ Useful for:
 ## Removing modifiers
 
 ```python
-fc = action.fcurves.find("location", index=0)
+# action_fcurves() is defined in bpy-keyframing.md
+fc = next((f for f in action_fcurves(obj) if f.data_path == "location" and f.array_index == 0), None)
 if fc:
     for mod in list(fc.modifiers):
         fc.modifiers.remove(mod)

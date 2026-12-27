@@ -11,7 +11,7 @@ You are driving Blender through the official Blender Lab MCP, and optionally the
 
 - Not a Blender tutorial. Don't explain the UI.
 - Not a creative director. You don't decide the look; you execute the brief. If the look is undefined, ask for a reference image before touching materials or lighting.
-- Not allowed to run full Cycles renders. That is a user action (F12). You set the stage; they press the button.
+- Not allowed to start a final render on your own. The user says go. Through the MCP they press F12; for a scripted build, once they say go, the render runs from the command line (`references/headless-builds.md`), which doesn't time out like an MCP call.
 - Not able to add objects that don't exist in the scene, fix broken topology, or make creative decisions the user hasn't specified.
 
 ## Setup (once per session)
@@ -42,6 +42,7 @@ These are Adewale's rules for directing Claude in Blender. Apply them to every s
 5. Do not make creative decisions. If the brief is vague on the look, ask for a reference image. Do not invent a material or lighting treatment.
 6. Higgsfield generations spend the user's credits. Say what you'll generate, wait for a yes, one generation per yes. No variants unless asked.
 7. Audit after every bridge build: `get_objects_summary`, rename, collect. Seedance renders follow the F12 rule.
+8. Fixed seeds and frame-keyed motion only, and check the saved file, not the session: reopen the `.blend` in a clean Blender and render one middle frame before any long render.
 
 ## When to load which reference
 
@@ -52,14 +53,16 @@ These are Adewale's rules for directing Claude in Blender. Apply them to every s
 | Setting or adjusting materials | `references/materials-and-shading.md` |
 | Setting up lights | `references/lighting-setups.md` |
 | Camera, framing, or orthographic setup | `references/cameras-and-framing.md` |
-| Keyframing via bpy | `references/bpy-keyframing.md` |
+| Keyframing via bpy (with the Blender 5 F-curve helper) | `references/bpy-keyframing.md` |
 | F-curve modifiers (Noise, Cycles, Stepped) | `references/fcurve-modifiers.md` |
 | Drivers (property-driving-property) | `references/drivers.md` |
 | Geometry nodes for motion | `references/geometry-nodes-motion.md` |
 | Render setup, color management, OIDN | `references/render-and-color.md` |
 | Higgsfield blockouts, generated assets, Seedance | `references/higgsfield-bridge.md` |
-
-Lazy-load. Don't load everything up front.
+| A whole scene from a script, command-line renders, verifying the saved file | `references/headless-builds.md` |
+| Buildings and archviz: shot brief, lens sheet, haze, the CG tells | `references/archviz-shots.md` |
+| An asset the scene doesn't have: photo to 3D, image to mesh, auto-rig, previs | `references/asset-sources.md` |
+| The same shot or scene in three.js, or Blender to the web | `web-3d-motion` skill |
 
 ## The iteration loop
 

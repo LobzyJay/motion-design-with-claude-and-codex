@@ -133,7 +133,7 @@ principled.inputs['IOR'].default_value = 1.45
 mat.blend_method = 'BLEND'
 ```
 
-Note: glass in EEVEE requires enabling Screen Space Reflections and Refraction in Render Properties. Cycles handles it natively.
+Note: on Blender 4.2 and later (EEVEE Next, and Blender 5), `blend_method` is kept only for old files. Set `mat.surface_render_method = 'BLENDED'` and `mat.use_raytrace_refraction = True` for glass, and turn on raytracing in Render Properties. Cycles handles glass natively. Checked on Blender 5.3.1.
 
 ---
 
