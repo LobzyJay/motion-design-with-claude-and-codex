@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  /* Swap in brand fonts with @font-face files kept in this folder. Never rely on a font from the network. */
+  :root { --ink: #f6ebdc; --key: #f7c266; --font: Georgia, "Times New Roman", serif; --subfont: Arial, sans-serif; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; }
+  canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .title { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); font-family: var(--font); line-height: 1.08; text-shadow: 0 2px 40px #000a; opacity: 0; }
+  .title small { display: block; font-size: .42em; margin-top: .45em; opacity: .85; }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .sub span { display: inline-block; background: #0b0708e8; color: #fff; border-radius: .33em; padding: .28em .62em .32em; font-family: var(--subfont); font-weight: 500; }
+  .lyrics, .words { position: absolute; left: 0; right: 0; padding: 1.5em 7%; margin-top: -1.5em; background: linear-gradient(transparent, #0009 35%, #0009 65%, transparent); text-align: center; color: #fff; font-family: var(--subfont); font-weight: 700; line-height: 1.15; text-shadow: 0 2px 6px #000c, 0 0 40px #000a; opacity: 0; }
+  .lyrics p { margin: 0; } .lyrics i { font-style: normal; } .lyrics .next { font-size: .62em; margin-top: .4em; opacity: .7; }
+  .sub b { font-weight: 500; color: var(--key); }
+</style>
+<div id="stage"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+  try { await import("./page.js"); } catch (e) { window.failed = String(e.stack || e); }
+</script>

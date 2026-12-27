@@ -15,6 +15,10 @@ Found by search, not from links in posts, and checked for owner, recent activity
 |---|---|---|---|
 | Blender as a Python module | pypi.org/project/bpy (5.3.1) | GPL | Headless build, save, relative paths, reopen and render; F-curve and EEVEE snippets; glTF export with names, slots and camera animation |
 | three.js | github.com/mrdoob/three.js, npm `three` r188 | MIT | Frame-by-frame capture in headless Chrome with puppeteer-core, sub-frame motion blur, identical frames on two runs |
+| ElevenLabs API | elevenlabs.io/docs: text to speech with timestamps, forced alignment, sound effects, models | Paid service | Documentation read. The starter in `explainer-video-3d` was tested against a stand-in server, not the live service |
+| Caption rules | partnerhelp.netflixstudios.com, Timed Text Style Guide (US English, general requirements) | Reference | Read |
+| Upload settings | support.google.com/youtube/answer/1722171, ads.tiktok.com/help/article/video-ads-specifications | Reference | Read |
+| Accessibility | w3.org/TR/WCAG21 | Reference | Read |
 | Spark | github.com/sparkjsdev/spark | MIT | README, npm v2.5.0 |
 | SuperSplat, splat-transform | github.com/playcanvas/supersplat, github.com/playcanvas/splat-transform | MIT | Repository listing |
 | Drei | github.com/pmndrs/drei | MIT | Repository listing, npm v10.7.9 |

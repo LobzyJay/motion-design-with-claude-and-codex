@@ -10,12 +10,13 @@ Think of it as handing Claude the years of taste and tool knowledge you'd otherw
 
 ## What it is
 
-Five skills that turn Claude into a collaborator who already gets it. Here's the crew:
+Six skills that turn Claude into a collaborator who already gets it. Here's the crew:
 
 - **`motion-design`**: foundation. 12 principles, easing taxonomy, timing and spacing, composition for motion, defaults to steer away from. Tool-agnostic. Loads when motion is the subject.
 - **`aftereffects-motion`**: AE specialist. Two-mode workflow (live MCP vs JSX scripts), ExtendScript patterns, expressions, effects catalog. Loads when AE is named or implied.
 - **`blender-motion`**: Blender specialist. bpy keyframing, materials, lighting, cameras, F-curve modifiers, drivers, geometry nodes, render setup. Now also whole scenes built from one script and rendered from the command line, a cinematographer's shot brief for architecture (where the viewer stands, lens, light, the giveaways that make a building look like CG), and where to get 3D the scene doesn't have. Its keyframe and EEVEE code runs on Blender 5. Loads when Blender is named or implied.
 - **`web-3d-motion`**: three.js films. A Blender model handed over as clay glTF, the look built in code, every frame captured from the browser with real motion blur, and the same scene ready for a website. Splats with Spark when a real place matters.
+- **`explainer-video-3d`**: a narrated explainer film from idea to export. Documentary-style script, storyboard, ElevenLabs voice and effects, a three.js world, titles, lyrics and captions, mix, and finished files in 16:9, 9:16 and 1:1, with a list of decisions to settle before the final export. Comes with a nine-second starter film that runs as it is. Loads when someone wants a whole film, not a single shot.
 - **`motion-design-critique`**: QA and diagnostics. Loads when something looks wrong, a script throws an error, or a render isn't what it should be.
 
 Two MCP servers wire Claude directly into your tools:

@@ -1,0 +1,9 @@
+node_modules/
+frames/
+exports/
+audio/mix*.wav
+audio/*.part
+audio/music.*
+fonts/
+.env
+__pycache__/
