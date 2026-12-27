@@ -1,0 +1,6 @@
+{
+  "name": "explainer-film",
+  "private": true,
+  "type": "module",
+  "dependencies": { "puppeteer-core": "^24.0.0", "three": "^0.188.0" }
+}

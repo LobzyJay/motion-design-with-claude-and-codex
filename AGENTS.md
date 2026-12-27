@@ -4,7 +4,7 @@ Instructions for Codex (GPT-6 Astra) and any other agent that reads AGENTS.md. C
 
 ## What this repo is
 
-Five skills for motion designers working in Blender, three.js and After Effects. They live in `skills/` and are exposed to Codex through `.agents/skills` (a symlink to `skills/`).
+Six skills for motion designers working in Blender, three.js and After Effects. They live in `skills/` and are exposed to Codex through `.agents/skills` (a symlink to `skills/`).
 
 | Skill | Load when |
 |---|---|
@@ -12,6 +12,7 @@ Five skills for motion designers working in Blender, three.js and After Effects.
 | `aftereffects-motion` | After Effects is the tool. Covers AE MCP, JSX, and the Higgsfield Bridge (Mode C). |
 | `blender-motion` | Blender is the tool. Covers the Blender MCP, bpy, headless builds, archviz shots, asset sources and the Higgsfield Bridge. |
 | `web-3d-motion` | three.js, WebGPU, glTF or splats; a 3D scene rendered from the browser to video. |
+| `explainer-video-3d` | A whole narrated 3D explainer: script, storyboard, ElevenLabs voice, scene, captions, mix, export. |
 | `motion-design-critique` | Something looks wrong, a script throws, or the user wants a review. |
 
 Tool skills layer on top of `motion-design`. Load references lazily, from the table in each SKILL.md.
@@ -19,7 +20,7 @@ Tool skills layer on top of `motion-design`. Load references lazily, from the ta
 ## Hard rules
 
 1. Every skill says "Claude". Read it as you. The rules apply to whichever agent is driving.
-2. Higgsfield generations spend the user's credits. Say what you'll generate, wait for a yes, one generation per yes.
+2. Higgsfield and ElevenLabs generations spend the user's credits. Say what you'll generate, wait for a yes, one generation per yes.
 3. Never trigger a final render (Cycles F12, AE Render Queue, Seedance video) without the user's explicit go.
 4. Every JSX and bpy script is idempotent and fails loudly.
 5. Save before any destructive script. AE's Undo can't reliably reverse script operations.

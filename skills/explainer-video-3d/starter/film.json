@@ -1,0 +1,44 @@
+{
+  "name": "Demo_Explainer",
+  "version": 1,
+  "fps": 24,
+  "duration": 9,
+  "sizes": { "16x9": [1920, 1080], "9x16": [1080, 1920], "1x1": [1080, 1080] },
+
+  "voice": { "voice_id": "", "model_id": "eleven_v3", "stability": 0.5, "similarity_boost": 0.75 },
+  "lines": [
+    { "id": "L1", "at": 0.4, "max": 2.0, "text": "One floor is one *month*." },
+    { "id": "L2", "at": 2.6, "max": 2.35, "text": "This tower was due in *twelve*." },
+    { "id": "L3", "at": 5.0, "max": 1.8, "text": "It took *eighteen*." }
+  ],
+
+  "captions": { "all": "subtitle", "_styles": "subtitle, lyrics, word or none; add a size to override it, like \"16x9\": \"none\". top sets the height, as a fraction of the frame", "top": { "9x16": 0.74 } },
+
+  "events": {
+    "late_floors": { "cue": "eighteen", "offset": 0.0, "every": 0.16, "count": 6 }
+  },
+
+  "music_db": -7,
+
+  "sfx_make": [
+    { "file": "slab", "seconds": 1.0, "prompt": "Heavy concrete slab dropping onto concrete, deep short thud, close, dry" },
+    { "file": "whoosh", "seconds": 1.2, "prompt": "Soft low air whoosh passing left to right, smooth, no impact" }
+  ],
+  "sfx": [
+    { "file": "whoosh", "at": 2.45, "db": -20 },
+    { "file": "slab", "event": "late_floors", "db": -15 }
+  ],
+
+  "titles": [
+    { "in": 0.9, "out": 2.5, "text": "1 floor = 1 month" },
+    { "in": 5.2, "out": 7.6, "count": [12, 18], "event": "late_floors", "text": "{n} months", "sub": "due in 12" },
+    { "in": 8.0, "out": 9.0, "place": "centre", "text": "Your last line here", "hold": true }
+  ],
+
+  "framing": {
+    "_keys": "[time, field-of-view multiplier, shift x, shift y]; shifts are fractions of the frame, +x looks right, +y looks down",
+    "9x16": [[0, 1.08, 0, -0.09], [2.6, 1.08, 0, -0.09], [5, 1, 0, 0]],
+    "16x9": [[0, 0.82, -0.12, 0], [2.6, 0.82, -0.12, 0], [5, 0.86, -0.14, 0]],
+    "1x1": [[0, 1.02, 0, -0.09], [2.6, 1.02, 0, -0.09], [5, 1.0, 0, -0.08]]
+  }
+}
