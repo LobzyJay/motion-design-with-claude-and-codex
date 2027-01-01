@@ -4,13 +4,14 @@ Instructions for Codex (GPT-6 Astra) and any other agent that reads AGENTS.md. C
 
 ## What this repo is
 
-Six skills for motion designers working in Blender, three.js and After Effects. They live in `skills/` and are exposed to Codex through `.agents/skills` (a symlink to `skills/`).
+Seven skills for motion designers working in Blender, three.js and After Effects. They live in `skills/` and are exposed to Codex through `.agents/skills` (a symlink to `skills/`).
 
 | Skill | Load when |
 |---|---|
 | `motion-design` | Motion, timing, easing, or composition over time is the subject. Load first. |
 | `aftereffects-motion` | After Effects is the tool. Covers AE MCP, JSX, and the Higgsfield Bridge (Mode C). |
 | `blender-motion` | Blender is the tool. Covers the Blender MCP, bpy, headless builds, archviz shots, asset sources and the Higgsfield Bridge. |
+| `picture-to-3d` | A photo, render or drawing needs to be rebuilt as a 3D scene in Blender. |
 | `web-3d-motion` | three.js, WebGPU, glTF or splats; a 3D scene rendered from the browser to video. |
 | `explainer-video-3d` | A whole narrated 3D explainer: script, storyboard, ElevenLabs voice, scene, captions, mix, export. |
 | `motion-design-critique` | Something looks wrong, a script throws, or the user wants a review. |
